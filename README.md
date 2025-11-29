@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# Employee Directory Dashboard
+A modern, interactive employee directory dashboard built with React and AG Grid. Fetch employee data from a JSON file, browse/filter/sort with ease, toggle between dark/light themes, and highlight high-salary roles. Supports multi-row selection via checkboxes and quick search.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📖 Description
+This dashboard displays a comprehensive employee table with 20 sample records (expandable). Key highlights:
+- **Dynamic Data Loading**: Fetches from `public/employees.json`.
+- **Interactive Grid**: Sorting, filtering, pagination, and multi-selection.
+- **Visual Enhancements**: Green badges for active status, green text for salaries > $100k, and theme-aware styling.
+- **UI Polish**: Clean dashboard header with search and "New Employee" button (placeholder for future CRUD).
 
-## Available Scripts
+Perfect for HR tools, admin panels, or data visualization prototypes.
 
-In the project directory, you can run:
+## ✨ Features
+- **Data Fetching**: Loads employee data (ID, name, email, department, salary, etc.) from JSON.
+- **AG Grid Integration**: Community edition with modules for sorting, filtering, and pagination (20 rows/page).
+- **Theme Toggle**: Switch between dark blue (cosmic gradient) and light modes.
+- **Multi-Selection**: Checkbox column for selecting multiple rows.
+- **Conditional Styling**: 
+  - Salaries > $100k highlighted in green text.
+  - Active status as green/red badges.
+  - Performance ratings color-coded (green ≥4, orange <4).
+- **Search & Filter**: Global quick search + per-column filters (text, number, date, set).
+- **Responsive**: Mobile-friendly layout and compact rows.
+- **Custom Renderers**: Badges for status, formatted currency/dates/skills.
 
-### `npm start`
+## 🛠 Tech Stack
+- **Frontend**: React 18+ (hooks: useState, useEffect).
+- **Grid**: AG Grid React (Community v31+ with Theming API).
+- **Styling**: Custom CSS with CSS variables for themes.
+- **Data**: Static JSON (easily replaceable with API).
+- **Build Tool**: Create React App (or Vite/Webpack).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Quick Start
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Prerequisites
+- Node.js 14+ and npm/yarn.
 
-### `npm test`
+### Installation
+1. Clone the repo:
+   ```
+   git clone <your-repo-url>
+   cd employee-directory-dashboard
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Install dependencies:
+   ```
+   npm install
+   # or yarn install
+   ```
 
-### `npm run build`
+3. Add sample data: Save the `employees.json` (provided in repo or docs) to `/public/employees.json`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Run the app:
+   ```
+   npm start
+   ```
+   Opens at `http://localhost:3000`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Build for Production
+```
+npm run build
+```
+Outputs to `/build` folder—deploy to Netlify/Vercel/GitHub Pages.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📱 Usage
+- **Browse Data**: Scroll, sort by clicking headers, filter via dropdowns.
+- **Search**: Type in the header input for global matches.
+- **Select Rows**: Check boxes for multi-selection (logs to console on click).
+- **Toggle Theme**: Not in this code snippet—add a button if needed (see previous versions).
+- **Customize**: Edit `colDefs` for new columns; replace fetch with API endpoint.
 
-### `npm run eject`
+Example: Filter by "Engineering" department or search "New York" to see highlighted salaries.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📸 Screenshots
+![Dashboard Light Mode](screenshots/light-mode.png)  
+*Light mode with multi-selection and green salary highlight.*
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+![Dashboard Dark Mode](screenshots/dark-mode.png)  
+*Dark blue theme with cosmic gradient background.*
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+*(Add actual screenshots to `/screenshots` folder for GitHub.)*
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔧 Customization
+- **Add Columns**: Push new objects to `colDefs` array (e.g., `{ field: "phone", headerName: "Phone" }`).
+- **API Integration**: Replace `fetch('/employees.json')` with `fetch('https://api.example.com/employees')`.
+- **Export Data**: Add `gridOptions={... exportDataAsCsv: true }` and button.
+- **Backend**: Connect to Firebase/Supabase for real CRUD.
 
-## Learn More
+## 🤝 Contributing
+1. Fork the repo.
+2. Create a feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit changes (`git commit -m 'Add amazing feature'`).
+4. Push (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Report issues via GitHub Issues. Pull requests welcome!
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📄 License
+This project is MIT licensed. See [LICENSE](LICENSE) for details.
 
-### Code Splitting
+## 🙏 Acknowledgments
+- [AG Grid](https://www.ag-grid.com/react-data-grid/) for the powerful grid.
+- Sample data inspired by common HR datasets.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+⭐ **Star this repo if it helps!** Questions? Open an issue. Built with ❤️ using React & AG Grid.
