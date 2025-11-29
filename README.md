@@ -72,11 +72,10 @@ Outputs to `/build` folder—deploy to Netlify/Vercel/GitHub Pages.
 Example: Filter by "Engineering" department or search "New York" to see highlighted salaries.
 
 ## 📸 Screenshots
-![Dashboard Light Mode](screenshots/light-mode.png)  
+![Dashboard Light Mode](./src/screenshort/Screenshot%202025-11-29%20182715.png)  
 *Light mode with multi-selection and green salary highlight.*
 
-![Dashboard Dark Mode](screenshots/dark-mode.png)  
-*Dark blue theme with cosmic gradient background.*
+
 
 *(Add actual screenshots to `/screenshots` folder for GitHub.)*
 
